@@ -222,6 +222,10 @@ a:hover {
     max-width: 800px;
 }
 
+#skills {
+    margin-bottom: 5rem;
+}
+
 /* Spacing between major sections */
 
 .section-title {
@@ -858,6 +862,7 @@ a:hover {
     flex-direction: column;
     gap: 0.5rem;
 }
+
 
 .achievements-list li:hover {
     transform: translateY(-5px);
