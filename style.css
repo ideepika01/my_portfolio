@@ -1,14 +1,20 @@
 :root {
-    /* --- MIDNIGHT THEME (Retained) --- */
+    /* Colors */
     --bg-color: #0f0c29;
     --text-primary: #ffffff;
     --text-muted: #8892b0;
     --accent-color: #00f2ff;
+    --glass-bg: rgba(15, 12, 41, 0.6);
+    --glass-border: rgba(255, 255, 255, 0.05);
 
+    /* Typography */
     --font-heading: 'Playfair Display', serif;
     --font-body: 'Manrope', sans-serif;
+    --font-mono: 'SF Mono', 'Fira Code', monospace;
 
+    /* Effects */
     --transition: all 0.25s cubic-bezier(0.645, 0.045, 0.355, 1);
+    --border-radius: 12px;
 }
 
 /* --- RESET --- */
@@ -41,33 +47,7 @@ a:hover {
     color: var(--accent-color);
 }
 
-/* --- SITE BANNER (Newspaper Heading) --- */
-.site-banner {
-    width: 100%;
-    text-align: center;
-    font-family: var(--font-heading);
-    font-size: 2.5rem;
-    font-weight: 700;
-    text-transform: uppercase;
-    padding: 1.5rem 1rem;
-    background: #0f0c29;
-    color: var(--text-primary);
-    border-bottom: 2px solid rgba(255, 255, 255, 0.1);
-    letter-spacing: 2px;
-    z-index: 100;
-    position: relative;
-    /* Optional: Subtle gradient text */
-    background: linear-gradient(90deg, #fff, var(--accent-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    /* Since text is transparent, we need a background for the box if desired, but body bg handles it. 
-       However, we want a border. */
-    border-bottom: 1px solid rgba(255, 255, 255, 0.1);
-    margin-bottom: 0;
-}
-
-/* --- SPLIT LAYOUT GRID --- */
+/* --- PANELS --- */
 .split-layout {
     display: grid;
     /* Desktop: Fixed 500px Left Panel, Rest is Content. More stable than %. */
@@ -75,10 +55,7 @@ a:hover {
     min-height: 100vh;
 }
 
-/* --- LEFT PANEL (FIXED) --- */
-/* --- LEFT PANEL (FIXED) --- */
 .left-panel {
-    /* Sticky Magic */
     position: sticky;
     top: 0;
     height: 100vh;
@@ -86,14 +63,15 @@ a:hover {
     display: flex;
     flex-direction: column;
     justify-content: flex-start;
-    /* Centered vertically for better look */
     gap: 3rem;
-    background: rgba(15, 12, 41, 0.6);
+    background: var(--glass-bg);
     backdrop-filter: blur(10px);
-    /* Glassmorphism */
-    border-right: 1px solid rgba(255, 255, 255, 0.05);
+    border-right: 1px solid var(--glass-border);
     overflow: hidden;
-    /* For the glow effect */
+}
+
+.right-panel {
+    padding: 2rem 4rem 4rem;
 }
 
 /* Decorative Glow on Left Panel */
@@ -109,18 +87,7 @@ a:hover {
     z-index: -1;
 }
 
-.logo {
-    font-family: var(--font-heading);
-    font-size: 2rem;
-    font-weight: 700;
-    display: block;
-    margin-bottom: 0;
-    /* Let flex gap handle it */
-}
-
-.logo span {
-    color: var(--accent-color);
-}
+/* Logo Styles Removed */
 
 .hero-intro {
     color: var(--accent-color);
@@ -134,6 +101,32 @@ a:hover {
     line-height: 1.1;
     font-family: var(--font-heading);
     margin-left: -3px;
+    margin-bottom: 1.5rem;
+}
+
+.nav-profile-img {
+    margin-bottom: 2rem;
+    display: flex;
+    justify-content: flex-start;
+    margin-top: 30px;
+    height: 190px;
+}
+
+.nav-avatar {
+    width: 100%;
+    max-width: 250px;
+    height: auto;
+    aspect-ratio: 1 / 1;
+    border-radius: 12px;
+    object-fit: cover;
+    border: 3px solid var(--accent-color);
+    box-shadow: 0 0 20px rgba(0, 242, 255, 0.3);
+    transition: transform 0.3s ease;
+}
+
+.nav-avatar:hover {
+    transform: scale(1.05);
+    box-shadow: 0 0 30px rgba(0, 242, 255, 0.5);
 }
 
 .hero-subtitle {
@@ -195,8 +188,9 @@ a:hover {
 
 .social-links-mini {
     display: flex;
-    gap: 1.5rem;
-    margin-top: 5rem;
+    gap: 2.5rem;
+    /* Increased from 1.5rem */
+    margin-top: 2rem;
 }
 
 .social-links-mini i {
@@ -212,52 +206,45 @@ a:hover {
 
 /* --- RIGHT PANEL (SCROLLABLE) --- */
 .right-panel {
-    padding: 2rem 8rem 8rem 8rem;
-    /* Reduced top padding */
+    padding: 2rem 4rem 4rem 4rem;
+    /* Reduced side padding to fill more space */
 }
 
 .section {
-    margin-bottom: 10rem;
-    /* Increased for better separation */
-    max-width: 800px;
+    margin-bottom: 8rem;
+    max-width: 1000px;
 }
 
-#skills {
-    margin-bottom: 5rem;
+.section:last-of-type {
+    margin-bottom: 2rem;
 }
-
-/* Spacing between major sections */
 
 .section-title {
     position: sticky;
     top: 0;
+    padding: 2rem 20px;
+    z-index: 10;
     background: rgba(15, 12, 41, 0.95);
     backdrop-filter: blur(10px);
-    padding: 2rem 0;
-    /* More vertical breathing room */
-    z-index: 10;
-    font-size: 1rem;
-    text-transform: uppercase;
-    letter-spacing: 4px;
-    margin-bottom: 3rem;
-    /* Pushes content down further */
     color: var(--accent-color);
-    /* Highlight color */
+    font-size: 1rem;
+    letter-spacing: 4px;
+    text-transform: uppercase;
     display: flex;
     align-items: center;
-    border-bottom: 1px solid rgba(255, 255, 255, 0.05);
-    padding-left: 20px;
-}
-
-.section-title::after {
-    display: none;
+    border-bottom: 1px solid var(--glass-border);
+    margin-bottom: 3rem;
 }
 
 /* Content Styling */
 .about-content {
     display: flex;
     flex-direction: column;
-    gap: 2rem;
+    gap: 3rem;
+}
+
+.about-text {
+    width: 100%;
 }
 
 .about-text p {
@@ -269,28 +256,75 @@ a:hover {
     line-height: 1.8;
 }
 
-.about-img {
-    width: 100%;
-    max-width: 380px;
-    margin-top: 2rem;
-}
-
-.img-wrapper {
+/* Collage Space */
+.about-collage {
     position: relative;
-    border-radius: 8px;
-    overflow: hidden;
-    box-shadow: 0 10px 30px -10px rgba(0, 242, 255, 0.3);
-    /* Cyan Glow */
-    border: 2px solid rgba(0, 242, 255, 0.2);
+    width: 100%;
+    height: 550px;
+    /* Balanced height */
+    margin-top: 2.5rem;
+    /* Better breathing room from text */
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    grid-template-rows: repeat(12, 1fr);
+    gap: 12px;
+    /* Tighter, more professional gap */
 }
 
-.img-wrapper img {
+.collage-item {
+    position: relative;
+    border-radius: var(--border-radius);
+    overflow: hidden;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+    border: 2px solid rgba(255, 255, 255, 0.1);
+    transition: all 0.4s ease;
+}
+
+.collage-item:hover {
+    transform: scale(1.05);
+    border-color: var(--accent-color);
+    box-shadow: 0 15px 40px rgba(0, 242, 255, 0.3);
+    z-index: 10;
+}
+
+.collage-item img {
     width: 100%;
-    height: auto;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 30%;
+    /* Prioritize the upper part of the image (faces) */
     display: block;
 }
 
-/* Skills Grid - Neat & Aligned */
+.collage-item.large {
+    grid-column: 1 / span 7;
+    grid-row: 1 / span 8;
+    z-index: 1;
+}
+
+.collage-item.small-1 {
+    grid-column: 8 / span 5;
+    grid-row: 1 / span 5;
+    z-index: 2;
+    background: rgba(48, 43, 99, 0.8);
+}
+
+.collage-item.small-2 {
+    grid-column: 8 / span 5;
+    grid-row: 6 / span 7;
+    z-index: 2;
+    background: rgba(36, 36, 62, 0.8);
+}
+
+.collage-item.small-3 {
+    grid-column: 1 / span 7;
+    grid-row: 9 / span 4;
+    z-index: 2;
+    background: rgba(15, 12, 41, 0.8);
+
+}
+
+/* Skills Grid */
 .skills-grid {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
@@ -487,6 +521,16 @@ a:hover {
     /* Medium bold */
 }
 
+.project-label {
+    color: var(--accent-color);
+    font-size: 0.8rem;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: bold;
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
 .project-tech-list {
     display: flex;
     gap: 1rem;
@@ -572,7 +616,7 @@ a:hover {
 
 /* Footer */
 .footer-mini {
-    margin-top: 4rem;
+    margin-top: 2rem;
     font-size: 0.8rem;
     color: var(--text-muted);
 }
@@ -599,8 +643,48 @@ a:hover {
     height: 32px;
 }
 
+/* --- HAMBURGER MENU --- */
+.hamburger {
+    display: none;
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    z-index: 1000;
+    cursor: pointer;
+    background: rgba(15, 12, 41, 0.8);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+    padding: 10px;
+    border-radius: 8px;
+    transition: var(--transition);
+}
+
+.hamburger .bar {
+    display: block;
+    width: 25px;
+    height: 2px;
+    margin: 5px 0;
+    background-color: var(--accent-color);
+    transition: var(--transition);
+}
+
+.hamburger.active .bar:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.hamburger.active .bar:nth-child(2) {
+    opacity: 0;
+}
+
+.hamburger.active .bar:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
 /* --- RESPONSIVE (MOBILE) --- */
 @media screen and (max-width: 900px) {
+    .hamburger {
+        display: block;
+    }
 
     /* Stack them! */
     .split-layout {
@@ -608,10 +692,21 @@ a:hover {
     }
 
     .left-panel {
-        position: relative;
-        height: auto;
+        position: fixed;
+        top: 0;
+        left: -100%;
+        width: 100%;
+        height: 100vh;
+        z-index: 999;
+        background: rgba(15, 12, 41, 0.98);
+        transition: 0.4s cubic-bezier(0.645, 0.045, 0.355, 1);
+        justify-content: center;
         padding: 4rem 2rem;
-        text-align: left;
+        overflow-y: auto;
+    }
+
+    .left-panel.active {
+        left: 0;
     }
 
     .right-panel {
@@ -622,41 +717,80 @@ a:hover {
         display: none;
     }
 
-    /* Remove lines on mobile */
+    /* Navigation on mobile */
     .nav-list {
-        flex-direction: row;
-        flex-wrap: wrap;
-        gap: 1.5rem;
-        margin-bottom: 2rem;
+        align-items: center;
+        gap: 2rem;
+    }
+
+    .nav-link {
+        font-size: 1.2rem;
     }
 
     /* Typography & Layout Adjustments for Mobile */
-    .site-banner {
-        font-size: 1.5rem;
-        padding: 1rem;
-    }
-
     .hero-title {
-        font-size: 2.5rem;
+        font-size: 2.8rem;
     }
 
     .hero-subtitle {
         font-size: 1.2rem;
     }
 
-    /* Wrap Professional Skills Grid (2 cols on mobile) */
+    .social-links-mini {
+        margin-top: 3rem;
+        justify-content: center;
+    }
+
+    .section-title {
+        font-size: 0.9rem;
+        padding: 1.5rem 0;
+    }
+
+    /* Skill Lists */
     .skill-list.compact-grid {
-        grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+        grid-template-columns: 1fr;
         gap: 1rem;
+    }
+
+    /* Project Items */
+    .project-item {
+        padding: 1.5rem;
+    }
+
+    .project-title {
+        font-size: 1.8rem;
+    }
+
+    .project-links {
+        flex-direction: column;
+        gap: 1rem;
+    }
+
+    .project-links a {
+        justify-content: center;
     }
 
     /* Contact Card Adjustments */
     .contact-card-impressive {
-        padding: 2rem 1rem;
+        padding: 2.5rem 1.5rem;
     }
 
     .contact-heading-lg {
         font-size: 1.8rem;
+    }
+
+    .contact-detail-item {
+        min-width: 100%;
+    }
+
+    /* Collage Mobile Adjustment */
+    .about-collage {
+        height: 350px;
+        margin-top: 2rem;
+    }
+
+    .collage-placeholder {
+        font-size: 0.7rem;
     }
 }
 
@@ -726,109 +860,7 @@ a:hover {
 }
 
 
-/* --- IMPRESSIVE CONTACT SECTION --- */
-.contact-card-impressive {
-    background: rgba(255, 255, 255, 0.03);
-    backdrop-filter: blur(10px);
-    border: 1px solid rgba(255, 255, 255, 0.05);
-    padding: 3rem 2rem;
-    border-radius: 16px;
-    text-align: center;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 20px 50px rgba(0, 0, 0, 0.3);
-}
-
-.contact-card-impressive::before {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(0, 242, 255, 0.05) 0%, transparent 60%);
-    pointer-events: none;
-    z-index: 0;
-}
-
-.contact-heading-lg {
-    font-size: 2.2rem;
-    margin-bottom: 1rem;
-    font-family: var(--font-heading);
-    background: linear-gradient(90deg, #fff, var(--accent-color));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    position: relative;
-    z-index: 1;
-}
-
-.contact-text-lg {
-    font-size: 1.1rem;
-    color: var(--text-muted);
-    margin-bottom: 2.5rem;
-    line-height: 1.6;
-    position: relative;
-    z-index: 1;
-}
-
-.contact-actions {
-    margin-bottom: 2.5rem;
-    position: relative;
-    z-index: 1;
-}
-
-.btn-impressive {
-    display: inline-flex;
-    align-items: center;
-    gap: 10px;
-    padding: 1rem 2.5rem;
-    font-size: 1rem;
-    font-weight: 700;
-    color: #0f0c29;
-    background: var(--accent-color);
-    border-radius: 50px;
-    text-transform: uppercase;
-    letter-spacing: 1px;
-    transition: all 0.3s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-    box-shadow: 0 0 20px rgba(0, 242, 255, 0.4);
-}
-
-.btn-impressive:hover {
-    transform: translateY(-5px) scale(1.05);
-    box-shadow: 0 0 40px rgba(0, 242, 255, 0.6);
-    background: #fff;
-}
-
-.contact-socials-large {
-    display: flex;
-    justify-content: center;
-    gap: 2rem;
-    position: relative;
-    z-index: 1;
-    padding-top: 40px;
-}
-
-.contact-socials-large a {
-    color: var(--text-muted);
-    transition: all 0.3s;
-    background: rgba(255, 255, 255, 0.05);
-    padding: 1rem;
-    border-radius: 50%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-.contact-socials-large a:hover {
-    color: #fff;
-
-    transform: translateY(-5px) rotate(10deg);
-    box-shadow: 0 5px 15px rgba(0, 242, 255, 0.3);
-
-}
-
-/* --- ACHIEVEMENTS BLOCK (Badges Style) --- */
+/* --- ACHIEVEMENTS BLOCK --- */
 .achievements-block {
     margin-top: 4rem;
     padding: 1rem 0;
@@ -894,7 +926,7 @@ a:hover {
     background: rgba(20, 20, 40, 0.6);
     backdrop-filter: blur(15px);
     border: 1px solid rgba(0, 242, 255, 0.1);
-    padding: 4rem 3rem;
+    padding: 2rem 2.5rem;
     border-radius: 20px;
     text-align: center;
     position: relative;
@@ -950,8 +982,16 @@ a:hover {
     z-index: 10;
 }
 
+.contact-socials-large {
+    display: flex;
+    justify-content: center;
+    gap: 3.5rem;
+    /* Increased space between icons */
+    margin-top: 2rem;
+}
+
 .contact-details-box {
-    margin-top: 3rem;
+    margin-top: 2rem;
     display: flex;
     flex-direction: row;
     flex-wrap: wrap;
@@ -988,4 +1028,33 @@ a:hover {
 
 .contact-detail-item i {
     color: var(--accent-color);
+}
+
+/* --- SCROLL REVEAL ANIMATIONS --- */
+.js-enabled .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+}
+
+.js-enabled .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* Add delays for child elements if needed */
+.about-text.reveal {
+    transition-delay: 0.1s;
+}
+
+.about-collage.reveal {
+    transition-delay: 0.3s;
+}
+
+.skills-grid.reveal {
+    transition-delay: 0.2s;
+}
+
+.project-item.reveal {
+    transition-delay: 0.2s;
 }

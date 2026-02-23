@@ -14,373 +14,353 @@
     <script src="https://unpkg.com/feather-icons"></script>
 </head>
 
-<body>
-    <div class="cursor-dot" data-cursor-dot></div>
-    <div class="cursor-outline" data-cursor-outline></div>
+<!-- MOBILE NAVIGATION TOGGLE -->
+<button class="hamburger" aria-label="Toggle navigation">
+    <span class="bar"></span>
+    <span class="bar"></span>
+    <span class="bar"></span>
+</button>
 
-    <!-- NEWSPAPER HEADING BANNER -->
-    <div class="site-banner">This is Deepika's Portfolio</div>
+<!-- SPLIT LAYOUT WRAPPER -->
+<div class="split-layout">
 
-    <!-- SPLIT LAYOUT WRAPPER -->
-    <div class="split-layout">
+    <!-- LEFT PANEL (FIXED) -->
+    <aside class="left-panel">
+        <header class="header-content">
 
-        <!-- LEFT PANEL (FIXED) -->
-        <aside class="left-panel">
-            <header class="header-content">
-                <!-- Logo Removed -->
-
-                <div class="hero-mini">
-                    <p class="hero-intro">Hi, I'm</p>
-                    <div class="typewriter-container">
-                        <h1 class="hero-title typewriter-text">Deepika</h1>
-                    </div>
-                    <h2 class="hero-subtitle">Full Stack Developer.</h2>
-                    <p class="hero-text">
-                        Not only for code, I want to spread good things to the society from my work.
-                        I strive to improve professionally and personally, and wholeheartedly support the company I work
-                        for.
-                    </p>
-                    <nav class="nav-menu">
-                        <ul class="nav-list">
-                            <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
-                            <li class="nav-item"><a href="#skills" class="nav-link">Expertise & Highlights</a></li>
-                            <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
-                            <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
-                        </ul>
-                    </nav>
-
-                    <div class="social-links-mini">
-                        <a href="https://github.com/ideepika01" aria-label="GitHub" target="_blank"><i
-                                data-feather="github"></i></a>
-                        <a href="https://www.linkedin.com/in/deepika-i-67abb228a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-                            aria-label="Linkedin" target="_blank"><i data-feather="linkedin"></i></a>
-
-                    </div>
+            <div class="hero-mini">
+                <p class="hero-intro">Hi, I'm</p>
+                <div class="typewriter-container">
+                    <h1 class="hero-title typewriter-text">Deepika</h1>
                 </div>
-            </header>
-        </aside>
-
-        <!-- RIGHT PANEL (SCROLLABLE) -->
-        <main class="right-panel">
-
-            <!-- ABOUT SECTION -->
-            <section id="about" class="section">
-                <h2 class="section-title">01. About</h2>
-                <div class="about-content">
-                    <div class="about-text">
-                        <p>
-                            I am from Tiruvannamalai district. After completing my 12th, I dedicated three years to
-                            preparing for NEET. When that didn't go as planned, I pivoted my career path to IT and
-                            discovered a genuine passion for developing new things. That decision led me to attend an
-                            interview where I got selected, and I am now proudly learning Full Stack development from
-                            <span class="highlight-text">Freshworks STS Software Academy</span>.
-                        </p>
-                        <p>
-                            While I enjoy building across the stack, <span class="highlight-text">my aspiring goal is to
-                                become a specialized
-                                Backend Developer</span>, architecting robust systems and solving complex logic
-                            puzzles.
-                            I bridge the gap between complex backend logic and intuitive frontend aesthetics, always
-                            driven by a desire to solve real-world problems.
-                        </p>
-                    </div>
-                    <!-- Profile Photo Restored -->
-                    <div class="about-img">
-                        <div class="img-wrapper">
-                            <img src="./assets/DSC00733 (1).jpg" alt="Deepika Profile Photo" loading="lazy">
-                        </div>
-                    </div>
+                <div class="nav-profile-img">
+                    <img src="./assets/DSC00733 (1).jpg" alt="Deepika Profile" class="nav-avatar">
                 </div>
-            </section>
-
-            <!-- SKILLS SECTION -->
-            <section id="skills" class="section">
-                <h2 class="section-title">02. Expertise & Highlights</h2>
-                <div class="skills-grid">
-                    <div class="skill-category">
-                        <h3>Frontend & Design</h3>
-                        <div class="skill-list">
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>HTML & CSS</span>
-                                    <span>80%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 80%;"></div>
-                                </div>
-                            </div>
-
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>JavaScript</span>
-                                    <span>60%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 60%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>Figma</span>
-                                    <span>80%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 80%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <h3>Backend & Database</h3>
-                        <div class="skill-list">
-
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>Python & FastAPI</span>
-                                    <span>80%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 80%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>PostgreSQL</span>
-                                    <span>90%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 90%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>Java</span>
-                                    <span>20%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 20%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category">
-                        <h3>Tools</h3>
-                        <div class="skill-list">
-                            <div class="skill-item">Git & GitHub</div>
-                            <div class="skill-item">VS Code</div>
-                            <div class="skill-item">Postman</div>
-                        </div>
-                    </div>
-
-                    <div class="skill-category full-width">
-                        <h3>Current Learnings, Professional Skills & Concepts</h3>
-                        <div class="skill-list compact-grid">
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>MERN Stack</span>
-                                    <span>20%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 20%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>Ruby</span>
-                                    <span>20%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 20%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>DSA</span>
-                                    <span>35%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 35%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>Life Skills</span>
-                                    <span>90%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 90%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>Problem Solving</span>
-                                    <span>75%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 75%;"></div>
-                                </div>
-                            </div>
-                            <div class="skill-item-bar">
-                                <div class="skill-info">
-                                    <span>Design Patterns</span>
-                                    <span>55%</span>
-                                </div>
-                                <div class="progress-bar-bg">
-                                    <div class="progress-bar-fill" style="--target: 55%;"></div>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-
-                <!-- Achievements Block -->
-                <div class="achievements-block">
-                    <h3 class="achievements-title">Freshworks STS Software Academy Highlights</h3>
-                    <ul class="achievements-list">
-                        <li>
-                            <strong>Life Skill Projects:</strong> Won 2 out of 3 competitions, recognized for effective
-                            teamwork and presentation.
-                        </li>
-                        <li>
-                            <strong>Web Projects:</strong> Received good comments from the panelist for web projects.
-                        </li>
-                        <li>
-                            <strong>Certification:</strong> Received certification for outstanding presentation skills
-                            in
-                            product building challenge.
-                        </li>
-                        <li>
-                            <strong>Achievements:</strong>Runner-up for presenting my own story in English, for the
-                            presentation and communication.
-                        </li>
+                <h2 class="hero-subtitle">Full Stack Developer.</h2>
+                <p class="hero-text">
+                    Not only for code, I want to spread good things to the society from my work.
+                    I strive to improve professionally and personally, and wholeheartedly support the company I work
+                    for.
+                </p>
+                <nav class="nav-menu">
+                    <ul class="nav-list">
+                        <li class="nav-item"><a href="#about" class="nav-link">About</a></li>
+                        <li class="nav-item"><a href="#skills" class="nav-link">Expertise & Highlights</a></li>
+                        <li class="nav-item"><a href="#projects" class="nav-link">Projects</a></li>
+                        <li class="nav-item"><a href="#contact" class="nav-link">Contact</a></li>
                     </ul>
+                </nav>
+
+                <div class="social-links-mini">
+                    <a href="https://github.com/ideepika01" aria-label="GitHub" target="_blank"><i
+                            data-feather="github"></i></a>
+                    <a href="https://www.linkedin.com/in/deepika-i-67abb228a" aria-label="Linkedin" target="_blank"><i
+                            data-feather="linkedin"></i></a>
+
                 </div>
-            </section>
+            </div>
+        </header>
+    </aside>
 
-            <!-- PROJECTS SECTION -->
-            <section id="projects" class="section">
-                <h2 class="section-title">03. Projects</h2>
+    <!-- RIGHT PANEL (SCROLLABLE) -->
+    <main class="right-panel">
 
-                <div class="project-list">
-                    <!-- Project 1 -->
-                    <div class="project-item">
-                        <div class="project-content">
-                            <span
-                                style="color:var(--accent-color); font-size: 0.8rem; letter-spacing: 1px; text-transform:uppercase; font-weight:bold;">First
-                                Project: Static Website</span>
-                            <h3 class="project-title">Culturio</h3>
-                            <p class="project-description">
-                                In this fast-paced world, we should not forget our roots.
-                                Culturio is a static website designed to showcase and preserve cultural heritage,
-                                reminding us of where we come from.
-                            </p>
-                            <ul class="project-tech-list">
-                                <li>HTML5</li>
-                                <li>CSS3</li>
-                                <li>Figma</li>
-                            </ul>
-                        </div>
-                        <div class="project-image">
-                            <!-- Ensure this path is correct -->
-                            <img src="./assets/Screenshot 2025-12-30 130541.png" alt="Culturio Project Preview"
-                                loading="lazy">
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/ideepika01/static_webpage_repository.git" target="_blank"
-                                aria-label="GitHub"><i data-feather="github"></i> Code</a>
-                            <a href="https://ideepika01.github.io/static_webpage_repository/" target="_blank"
-                                aria-label="Live Site"><i data-feather="external-link"></i> Live</a>
-                        </div>
-                    </div>
-
-                    <!-- Project 2 -->
-                    <div class="project-item">
-                        <div class="project-content">
-                            <span
-                                style="color:var(--accent-color); font-size: 0.8rem; letter-spacing: 1px; text-transform:uppercase; font-weight:bold;">Second
-                                Project: Full Stack Application</span>
-                            <h3 class="project-title">Kindsteps</h3>
-                            <p class="project-description">
-                                A mission to spread kindness all over the world.
-                                Kindsteps is a platform dedicated to rescuing mentally challenged children from the
-                                streets,
-                                providing them with care and a safe future.
-                            </p>
-                            <ul class="project-tech-list">
-                                <li>FastAPI</li>
-                                <li>PostgreSQL</li>
-                                <li>JavaScript</li>
-                            </ul>
-                        </div>
-                        <div class="project-image">
-                            <!-- Ensure this path is correct -->
-                            <img src="./assets/Screenshot 2026-01-07 133220.png" alt="Kindsteps Project Preview"
-                                loading="lazy">
-                        </div>
-                        <div class="project-links">
-                            <a href="https://github.com/ideepika01/KindSteps-Project.git" target="_blank"
-                                aria-label="GitHub"><i data-feather="github"></i> Code</a>
-                            <a href="https://kindsteps-project.vercel.app/" target="_blank" aria-label="Live Site"><i
-                                    data-feather="external-link"></i> Live</a>
-                        </div>
-                    </div>
-                </div>
-            </section>
-
-            <!-- CONTACT SECTION -->
-            <section id="contact" class="section contact-section">
-                <h2 class="section-title">04. Contact</h2>
-
-                <div class="contact-card-impressive">
-                    <h3 class="contact-heading-lg">Want to Hire Me?</h3>
-                    <p class="contact-text-lg">
-                        I am actively seeking full-time opportunities where I can contribute my skills to your
-                        engineering team.
-                        With a strong foundation in backend logic, and excellent English communication and life skills,
-                        I am
-                        ready to join immediately and add value to your company.
+        <!-- ABOUT SECTION -->
+        <section id="about" class="section reveal">
+            <h2 class="section-title">01. About</h2>
+            <div class="about-content">
+                <div class="about-text reveal">
+                    <p>
+                        Hailing from <span class="highlight-text">Tiruvannamalai</span>, where I live with my mother and
+                        brother, my journey is rooted in a strong academic foundation (<span class="highlight-text">94%
+                            SSLC, 80%+ HSC</span>). After three years of NEET preparation, I discovered my true passion
+                        for building technology over medicine.
                     </p>
-                    <div class="contact-actions">
-                        <div class="btn-impressive" style="cursor: default;">
-                            <span>Hire Me</span>
-                            <i data-feather="briefcase"></i>
-                        </div>
+                    <p>
+                        This pivot to IT is backed by a <span class="highlight-text">Distinction in Typewriting</span>
+                        and over <span class="highlight-text">5 years of social work</span>. Currently a student at
+                        <span class="highlight-text">Freshworks STS Software Academy</span>, I am mastering Full Stack
+                        Development with a focused goal to become a <span class="highlight-text">specialized Backend
+                            Developer</span>, architecting robust systems and solving complex challenges.
+                    </p>
+                </div>
+                <div class="about-collage reveal">
+                    <div class="collage-item large">
+                        <img src="./assets/WhatsApp Image 2026-02-23 at 8.58.09 AM.jpeg" alt="Deepika's Journey"
+                            loading="lazy">
                     </div>
-
-                    <div class="contact-details-box">
-                        <div class="contact-detail-item">
-                            <i data-feather="mail"></i>
-                            <span>ideepika264@gmail.com</span>
-                        </div>
-                        <div class="contact-detail-item">
-                            <i data-feather="phone"></i>
-                            <span>+91 9791660264</span>
-                        </div>
+                    <div class="collage-item small-1">
+                        <img src="./assets/WhatsApp Image 2026-02-22 at 11.40.35 PM.jpeg" alt="Activity" loading="lazy">
                     </div>
-
-                    <div class="contact-socials-large">
-                        <a href="https://www.linkedin.com/in/deepika-i-67abb228a?utm_source=share&utm_campaign=share_via&utm_content=profile&utm_medium=android_app"
-                            target="_blank" aria-label="Linkedin">
-                            <i data-feather="linkedin"></i>
-                        </a>
-                        <a href="https://github.com/ideepika01" target="_blank" aria-label="GitHub">
-                            <i data-feather="github"></i>
+                    <div class="collage-item small-2">
+                        <img src="./assets/WhatsApp Image 2026-02-22 at 11.43.51 PM.jpeg" alt="Achievement"
+                            loading="lazy">
+                    </div>
+                    <div class="collage-item small-3">
+                        <img src="./assets/WhatsApp Image 2026-02-22 at 11.40.35 PM (1).jpeg" alt="Experience"
+                            loading="lazy">
                     </div>
                 </div>
-            </section>
+            </div>
+        </section>
 
-            <footer class="footer-mini">
-                <p>&copy; 2026 Deepika.</p>
-            </footer>
-        </main>
-    </div>
+        <!-- SKILLS SECTION -->
+        <section id="skills" class="section reveal">
+            <h2 class="section-title">02. Expertise & Highlights</h2>
+            <div class="skills-grid reveal">
+                <div class="skill-category">
+                    <h3>Frontend & Design</h3>
+                    <div class="skill-list">
+                        <div class="skill-item-bar">
+                            <div class="skill-info">
+                                <span>HTML & CSS</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--target: 80%;"></div>
+                            </div>
+                        </div>
 
-    <script src="./script.js"></script>
-    <script>
-        feather.replace();
-    </script>
+                        <div class="skill-item-bar">
+                            <div class="skill-info">
+                                <span>JavaScript</span>
+                                <span>60%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--target: 60%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-bar">
+                            <div class="skill-info">
+                                <span>Figma</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--target: 80%;"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Backend & Database</h3>
+                    <div class="skill-list">
+
+                        <div class="skill-item-bar">
+                            <div class="skill-info">
+                                <span>Python & FastAPI</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--target: 80%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-bar">
+                            <div class="skill-info">
+                                <span>PostgreSQL</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--target: 90%;"></div>
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+
+                <div class="skill-category">
+                    <h3>Tools</h3>
+                    <div class="skill-list">
+                        <div class="skill-item">Git & GitHub</div>
+                        <div class="skill-item">VS Code</div>
+                        <div class="skill-item">Postman</div>
+                    </div>
+                </div>
+
+                <div class="skill-category full-width">
+                    <h3>Current Learnings, Professional Skills & Concepts</h3>
+                    <div class="skill-list compact-grid">
+                        <div class="skill-item-bar">
+                            <div class="skill-info">
+                                <span>MERN Stack</span>
+                                <span>20%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--target: 20%;"></div>
+                            </div>
+                        </div>
+
+                        <div class="skill-item-bar">
+                            <div class="skill-info">
+                                <span>DSA</span>
+                                <span>35%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--target: 35%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-bar">
+                            <div class="skill-info">
+                                <span>Life Skills</span>
+                                <span>90%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--target: 90%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-bar">
+                            <div class="skill-info">
+                                <span>Problem Solving</span>
+                                <span>75%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--target: 75%;"></div>
+                            </div>
+                        </div>
+                        <div class="skill-item-bar">
+                            <div class="skill-info">
+                                <span>English proficiency</span>
+                                <span>80%</span>
+                            </div>
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" style="--target: 80%;"></div>
+                            </div>
+                        </div>
+
+
+                    </div>
+                </div>
+            </div>
+
+            <!-- Achievements Block -->
+            <div class="achievements-block">
+                <h3 class="achievements-title">Freshworks STS Software Academy Highlights</h3>
+                <ul class="achievements-list">
+                    <li>
+                        <strong>Life Skill Projects:</strong> Won 2 out of 3 competitions, recognized for effective
+                        teamwork and presentation.
+                    </li>
+                    <li>
+                        <strong>Web Projects:</strong> Received good comments from the panelist for web projects.
+                    </li>
+                    <li>
+                        <strong>Certification:</strong> Received certification for outstanding presentation skills
+                        in
+                        product building challenge.
+                    </li>
+                    <li>
+                        <strong>Achievements:</strong>Runner-up for presenting my own story in English, for the
+                        presentation and communication.
+                    </li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- PROJECTS SECTION -->
+        <section id="projects" class="section reveal">
+            <h2 class="section-title">03. Projects</h2>
+
+            <div class="project-list">
+                <!-- Project 1 -->
+                <div class="project-item reveal">
+                    <div class="project-content">
+                        <span class="project-label">First Project: Static Website</span>
+                        <h3 class="project-title">Culturio</h3>
+                        <p class="project-description">
+                            A static website designed to showcase and preserve cultural heritage.
+                        </p>
+                        <ul class="project-tech-list">
+                            <li>HTML5</li>
+                            <li>CSS3</li>
+                            <li>Figma</li>
+                        </ul>
+                    </div>
+                    <div class="project-image">
+                        <!-- Ensure this path is correct -->
+                        <img src="./assets/Screenshot 2025-12-30 130541.png" alt="Culturio Project Preview"
+                            loading="lazy">
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/ideepika01/static_webpage_repository.git" target="_blank"
+                            aria-label="GitHub"><i data-feather="github"></i> Code</a>
+                        <a href="https://ideepika01.github.io/static_webpage_repository/" target="_blank"
+                            aria-label="Live Site"><i data-feather="external-link"></i> Live</a>
+                    </div>
+                </div>
+
+                <!-- Project 2 -->
+                <div class="project-item reveal">
+                    <div class="project-content">
+                        <span class="project-label">Second Project: Full Stack Application</span>
+                        <h3 class="project-title">Kindsteps</h3>
+                        <p class="project-description">
+                            A platform dedicated to rescuing and providing a safe future for mentally challenged
+                            children.
+                        </p>
+                        <ul class="project-tech-list">
+                            <li>FastAPI</li>
+                            <li>PostgreSQL</li>
+                            <li>JavaScript</li>
+                        </ul>
+                    </div>
+                    <div class="project-image">
+                        <!-- Ensure this path is correct -->
+                        <img src="./assets/Screenshot 2026-02-22 214537.png" alt="Kindsteps Project Preview"
+                            loading="lazy">
+                    </div>
+                    <div class="project-links">
+                        <a href="https://github.com/ideepika01/KindSteps-Project.git" target="_blank"
+                            aria-label="GitHub"><i data-feather="github"></i> Code</a>
+                        <a href="https://kindsteps-project.vercel.app/" target="_blank" aria-label="Live Site"><i
+                                data-feather="external-link"></i> Live</a>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CONTACT SECTION -->
+        <section id="contact" class="section contact-section reveal">
+            <h2 class="section-title">04. Contact</h2>
+
+            <div class="contact-card-impressive">
+                <h3 class="contact-heading-lg">Want to Hire Me?</h3>
+                <p class="contact-text-lg">
+                    I am actively seeking full-time opportunities where I can contribute my backend skills and
+                    communication expertise to your team.
+                </p>
+
+                <div class="contact-details-box">
+                    <div class="contact-detail-item">
+                        <i data-feather="mail"></i>
+                        <span>ideepika264@gmail.com</span>
+                    </div>
+                    <div class="contact-detail-item">
+                        <i data-feather="phone"></i>
+                        <span>+91 9791660264</span>
+                    </div>
+                </div>
+
+                <div class="contact-socials-large">
+                    <a href="https://www.linkedin.com/in/deepika-i-67abb228a" target="_blank" aria-label="Linkedin">
+                        <i data-feather="linkedin"></i>
+                    </a>
+                    <a href="https://github.com/ideepika01" target="_blank" aria-label="GitHub">
+                        <i data-feather="github"></i>
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <footer class="footer-mini">
+            <p>&copy; 2026 Deepika.</p>
+        </footer>
+    </main>
+</div>
+
+<script src="./script.js"></script>
+<script>
+    feather.replace();
+</script>
 </body>
 
 </html>
