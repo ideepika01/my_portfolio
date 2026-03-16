@@ -215,6 +215,10 @@ a:hover {
     max-width: 1000px;
 }
 
+#about {
+    margin-bottom: 3rem; /* Reduced gap between About and Skills */
+}
+
 .section:last-of-type {
     margin-bottom: 2rem;
 }
@@ -256,82 +260,14 @@ a:hover {
     line-height: 1.8;
 }
 
-/* Collage Space */
-.about-collage {
-    position: relative;
-    width: 100%;
-    height: 550px;
-    /* Balanced height */
-    margin-top: 2.5rem;
-    /* Better breathing room from text */
-    display: grid;
-    grid-template-columns: repeat(12, 1fr);
-    grid-template-rows: repeat(12, 1fr);
-    gap: 12px;
-    /* Tighter, more professional gap */
-}
-
-.collage-item {
-    position: relative;
-    border-radius: var(--border-radius);
-    overflow: hidden;
-    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
-    border: 2px solid rgba(255, 255, 255, 0.1);
-    transition: all 0.4s ease;
-}
-
-.collage-item:hover {
-    transform: scale(1.05);
-    border-color: var(--accent-color);
-    box-shadow: 0 15px 40px rgba(0, 242, 255, 0.3);
-    z-index: 10;
-}
-
-.collage-item img {
-    width: 100%;
-    height: 100%;
-    object-fit: cover;
-    object-position: center 30%;
-    /* Prioritize the upper part of the image (faces) */
-    display: block;
-}
-
-.collage-item.large {
-    grid-column: 1 / span 7;
-    grid-row: 1 / span 8;
-    z-index: 1;
-}
-
-.collage-item.small-1 {
-    grid-column: 8 / span 5;
-    grid-row: 1 / span 5;
-    z-index: 2;
-    background: rgba(48, 43, 99, 0.8);
-}
-
-.collage-item.small-2 {
-    grid-column: 8 / span 5;
-    grid-row: 6 / span 7;
-    z-index: 2;
-    background: rgba(36, 36, 62, 0.8);
-}
-
-.collage-item.small-3 {
-    grid-column: 1 / span 7;
-    grid-row: 9 / span 4;
-    z-index: 2;
-    background: rgba(15, 12, 41, 0.8);
-
-}
-
 /* Skills Grid */
 .skills-grid {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
-    /* Adaptive 3 columns */
-    gap: 2rem;
-    /* More compact gap */
+    display: flex;
+    flex-direction: column;
+    gap: 2.5rem;
 }
+
+
 
 .skill-category h3 {
     font-size: 0.9rem;
@@ -346,16 +282,15 @@ a:hover {
 /* Skill List Container */
 .skill-list {
     display: flex;
-    flex-direction: column;
+    flex-wrap: wrap;
     gap: 0.8rem;
 }
 
 /* Horizontal Grid for Professional Skills */
 .skill-list.compact-grid {
-    display: grid;
-    grid-template-columns: repeat(3, 1fr);
-    /* 3 items per row */
-    gap: 1.5rem;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
 }
 
 .skill-category.full-width {
@@ -365,89 +300,40 @@ a:hover {
 /* Individual Skill Card */
 .skill-item {
     background: rgba(255, 255, 255, 0.03);
-    padding: 1rem 1.2rem;
+    padding: 0.6rem 1.2rem;
     margin-bottom: 0;
-    border-radius: 8px;
+    border-radius: 30px;
     color: var(--text-primary);
     border: 1px solid rgba(255, 255, 255, 0.05);
-    font-size: 1rem;
+    font-size: 0.95rem;
     font-weight: 500;
     display: flex;
     align-items: center;
     transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+    width: fit-content;
 }
 
 .skill-item:hover {
     background: rgba(255, 255, 255, 0.06);
     border-color: var(--accent-color);
-    transform: translateX(8px);
+    transform: translateY(-3px);
     box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
 }
 
-/* Custom Bullet/Indicator */
-.skill-item::before {
-    content: "";
-    width: 8px;
-    height: 8px;
-    background-color: var(--accent-color);
-    border-radius: 50%;
-    margin-right: 15px;
-    box-shadow: 0 0 8px var(--accent-color);
-}
-
-/* --- SKILL PROGRESS BARS --- */
-.skill-item-bar {
-    background: rgba(255, 255, 255, 0.03);
-    padding: 0.8rem 1rem;
-    border-radius: 8px;
-    border: 1px solid rgba(255, 255, 255, 0.05);
+.skill-item i {
+    font-size: 1.3rem;
+    margin-right: 10px;
     display: flex;
-    flex-direction: column;
-    gap: 0.5rem;
+    align-items: center;
 }
 
-.skill-info {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.9rem;
-    color: var(--text-primary);
-    font-weight: 600;
+.skill-item i[data-feather] {
+    width: 1.3rem;
+    height: 1.3rem;
+    color: var(--accent-color);
 }
 
-.progress-bar-bg {
-    width: 100%;
-    height: 6px;
-    background: rgba(255, 255, 255, 0.1);
-    border-radius: 10px;
-    overflow: hidden;
-}
 
-.progress-bar-fill {
-    height: 100%;
-    background: var(--accent-color);
-    border-radius: 10px;
-    box-shadow: 0 0 10px var(--accent-color);
-    width: 0;
-    animation: fill-bar 6s infinite ease-in-out;
-}
-
-@keyframes fill-bar {
-    0% {
-        width: 0;
-    }
-
-    40% {
-        width: var(--target);
-    }
-
-    90% {
-        width: var(--target);
-    }
-
-    100% {
-        width: 0;
-    }
-}
 
 /* Project Cards */
 .project-list {
@@ -533,9 +419,10 @@ a:hover {
 
 .project-tech-list {
     display: flex;
+    flex-wrap: wrap; /* Added logic for wrapping */
     gap: 1rem;
     list-style: none;
-    margin-bottom: 1rem;
+    margin-bottom: 0;
 }
 
 /* Tech List Pills */
@@ -552,6 +439,11 @@ a:hover {
     letter-spacing: 0.5px;
     font-weight: 700;
     /* Bold pills */
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    line-height: 1.3;
 }
 
 .project-links {
@@ -578,6 +470,73 @@ a:hover {
     background: var(--accent-color);
     color: var(--bg-color);
     transform: translateY(-2px);
+}
+
+/* --- CAROUSEL STYLES --- */
+.life-skills-carousel {
+    padding: 0;
+}
+
+.carousel-container {
+    position: relative;
+    width: 100%;
+    overflow: hidden;
+    border-radius: 12px;
+}
+
+.carousel-slide {
+    display: none;
+    flex-direction: row;
+    align-items: center;
+    gap: 3rem;
+    padding: 3rem 2.5rem;
+    animation: fadeEffect 1s ease-in-out;
+}
+
+.carousel-slide.active {
+    display: flex;
+}
+
+@keyframes fadeEffect {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+.carousel-slide .project-content {
+    flex: 1.2;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.carousel-slide .project-title {
+    font-size: 1.8rem;
+    line-height: 1.3;
+}
+
+.carousel-slide .project-description {
+    font-size: 1rem;
+    line-height: 1.6;
+}
+
+.carousel-slide .project-image {
+    flex: 1;
+    margin-top: 0;
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.4);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    overflow: hidden;
+    height: fit-content;
+}
+
+.carousel-slide .project-image img {
+    border-radius: 12px;
+    width: 100%;
+    height: 100%;
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
 }
 
 /* Contact Button */
@@ -746,10 +705,12 @@ a:hover {
         padding: 1.5rem 0;
     }
 
-    /* Skill Lists */
+    /* Skill Lists mobile adjustment */
+    .skill-list {
+        justify-content: center;
+    }
     .skill-list.compact-grid {
-        grid-template-columns: 1fr;
-        gap: 1rem;
+        justify-content: center;
     }
 
     /* Project Items */
@@ -783,14 +744,10 @@ a:hover {
         min-width: 100%;
     }
 
-    /* Collage Mobile Adjustment */
-    .about-collage {
-        height: 350px;
-        margin-top: 2rem;
-    }
-
-    .collage-placeholder {
-        font-size: 0.7rem;
+    /* Carousel Mobile Adjustment */
+    .carousel-slide {
+        flex-direction: column;
+        padding: 1.5rem;
     }
 }
 
@@ -948,30 +905,6 @@ a:hover {
     }
 }
 
-.contact-card-impressive::before {
-    content: "";
-    position: absolute;
-    top: -50%;
-    left: -50%;
-    width: 200%;
-    height: 200%;
-    background: radial-gradient(circle, rgba(0, 242, 255, 0.1) 0%, transparent 60%);
-    animation: rotate-bg 10s linear infinite;
-    pointer-events: none;
-    z-index: 0;
-}
-
-@keyframes rotate-bg {
-    from {
-        transform: rotate(0deg);
-    }
-
-    to {
-        transform: rotate(360deg);
-    }
-}
-
-/* Ensure contents are above the background effects */
 /* Ensure contents are above the background effects */
 .contact-heading-lg,
 .contact-text-lg,
@@ -1045,10 +978,6 @@ a:hover {
 /* Add delays for child elements if needed */
 .about-text.reveal {
     transition-delay: 0.1s;
-}
-
-.about-collage.reveal {
-    transition-delay: 0.3s;
 }
 
 .skills-grid.reveal {
